@@ -1,0 +1,18 @@
+# Frontend
+coworkhub-frontend/node_modules/
+coworkhub-frontend/dist/
+coworkhub-frontend/build/
+
+# Backend
+coworkhub-backend/target/
+
+# Environment
+.env
+*.env
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log

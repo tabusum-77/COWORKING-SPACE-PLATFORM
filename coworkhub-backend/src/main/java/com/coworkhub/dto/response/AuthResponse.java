@@ -1,0 +1,24 @@
+package com.coworkhub.dto.response;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.util.Set;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class AuthResponse {
+    private String token;
+    @Builder.Default
+    private String type = "Bearer";
+    private Long userId;
+    private String email;
+    private Set<String> roles;
+    private String firstName;
+    private String lastName;
+    private String avatarUrl;
+}

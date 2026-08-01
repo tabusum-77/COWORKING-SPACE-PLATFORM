@@ -1,0 +1,25 @@
+import api from './api';
+
+const notificationService = {
+  getAll: async () => {
+    const res = await api.get('/notifications');
+    return res.data.data;
+  },
+
+  getUnreadCount: async () => {
+    const res = await api.get('/notifications/unread-count');
+    return res.data.data;
+  },
+
+  markRead: async (id) => {
+    const res = await api.put(`/notifications/${id}/read`);
+    return res.data;
+  },
+
+  markAllRead: async () => {
+    const res = await api.put('/notifications/read-all');
+    return res.data;
+  }
+};
+
+export default notificationService;

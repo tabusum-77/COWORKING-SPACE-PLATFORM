@@ -1,0 +1,15 @@
+-- Database Migration: Fix notifications table schema
+-- The old 'read' column was a MySQL reserved keyword causing SQL errors.
+-- This migration is now handled automatically in data.sql on each startup.
+-- 
+-- If you need to manually fix an existing database, run:
+--
+-- For MySQL 8.0+:
+-- ALTER TABLE notifications RENAME COLUMN `read` TO is_read;
+--
+-- For MySQL < 8.0:
+-- ALTER TABLE notifications CHANGE COLUMN `read` is_read TINYINT(1) NOT NULL DEFAULT 0;
+--
+-- Or simply drop and recreate:
+-- DROP TABLE IF EXISTS notifications;
+-- The application will recreate it automatically on next startup.
